@@ -1,0 +1,19 @@
+# ONNX 学習ガイド用の依存ライブラリ
+# Python 3.9〜3.12 を想定
+
+# --- コア ---
+numpy>=1.24
+onnx>=1.15           # ONNX モデルの読み書き・検査
+onnxruntime>=1.17    # ONNX モデルの推論エンジン（CPU 版）
+
+# --- PyTorch（モデル作成・エクスポート用） ---
+# GPU 不要・CPU 版でOK。重い場合は公式サイトの指示も参照:
+# https://pytorch.org/get-started/locally/
+torch>=2.1
+torchvision>=0.16    # 学習済み画像分類モデル（ResNet 等）を使う
+
+# --- 画像・可視化（任意） ---
+pillow>=10.0         # 画像の読み込み
+
+# --- onnxruntime での量子化に使用 ---
+# onnxruntime に含まれる onnxruntime.quantization を利用するため追加依存は不要
